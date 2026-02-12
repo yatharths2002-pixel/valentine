@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sasha 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8cdda, #fbc2eb);
+    text-align: center;
+    color: white;
+}
+
+.card {
+    margin: 80px auto;
+    width: 92%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4em;
+    margin-bottom: 20px;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 150px;
+}
+
+button {
+    padding: 14px 36px;
+    font-size: 16px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+.bouquet-section {
+    display: none;
+    margin-top: 40px;
+}
+
+.bouquet-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    animation: fadeIn 1.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="title">Sasha 💕<br>Will You Be My Girlfriend?</h1>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+    <div class="bouquet-section" id="bouquet">
+        <!-- Replace bouquet.png with your image filename -->
+        <img src="OIP-removebg-preview (1).png" alt="Bouquet for Sasha" class="bouquet-image">
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const bouquet = document.getElementById("bouquet");
+const title = document.getElementById("title");
+const buttonArea = document.getElementById("buttonArea");
+
+noBtn.style.left = "60%";
+noBtn.style.top = "40px";
+
+function moveButton() {
+    const areaWidth = buttonArea.clientWidth - noBtn.offsetWidth;
+    const areaHeight = buttonArea.clientHeight - noBtn.offsetHeight;
+    noBtn.style.left = Math.random() * areaWidth + "px";
+    noBtn.style.top = Math.random() * areaHeight + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click", function(){
+    title.innerHTML = "Sasha 💖<br>You Just Made Me The Happiest Person 🌹";
+    buttonArea.style.display = "none";
+    bouquet.style.display = "block";
+});
+</script>
+
+</body>
+</html>
